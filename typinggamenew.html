@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Typing Speed Test Game</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7e5f,#feb47b,#6a11cb,#2575fc);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+font-family:Arial;
+}
+
+@keyframes bgmove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+width:520px;
+}
+
+h1{
+color:#333;
+font-family:Rockwell;
+}
+
+.sentence{
+background:#f1f1f1;
+padding:15px;
+border-radius:6px;
+margin:15px 0;
+font-size:18px;
+color:#333;
+}
+
+textarea{
+width:100%;
+height:100px;
+font-size:16px;
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+resize:none;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+color:#ff5722;
+font-weight:bold;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Typing Speed Test</h1>
+
+<div class="sentence" id="sentence">Click Start</div>
+
+<textarea id="input" placeholder="Type here..."></textarea>
+
+<div class="result" id="result"></div>
+
+<button id="startBtn">Start / Next Sentence</button>
+
+</div>
+
+<script>
+
+const sentences = [
+"The quick brown fox jumps over the lazy dog",
+"JavaScript makes web pages interactive",
+"Practice typing daily to improve speed",
+"Frontend development is creative and fun",
+"Consistency leads to success in programming"
+];
+
+const sentenceEl = document.getElementById("sentence");
+const inputEl = document.getElementById("input");
+const resultEl = document.getElementById("result");
+const startBtn = document.getElementById("startBtn");
+
+let startTime;
+let currentSentence = "";
+
+function startTest(){
+
+resultEl.textContent="";
+inputEl.value="";
+inputEl.disabled=false;
+inputEl.focus();
+
+currentSentence=sentences[Math.floor(Math.random()*sentences.length)];
+sentenceEl.textContent=currentSentence;
+
+startTime=null;
+
+}
+
+inputEl.addEventListener("input",()=>{
+
+if(!startTime){
+startTime=new Date();
+}
+
+if(inputEl.value.trim()===currentSentence){
+finishTest();
+}
+
+});
+
+function finishTest(){
+
+const endTime=new Date();
+const totalTime=(endTime-startTime)/1000;
+
+const words=currentSentence.split(" ").length;
+
+const wpm=Math.round((words/totalTime)*60);
+
+resultEl.innerHTML=
+"Sentence Completed! <br>"+
+"Time: "+totalTime.toFixed(2)+" seconds <br>"+
+"WPM: "+wpm;
+
+inputEl.disabled=true;
+
+}
+
+startBtn.addEventListener("click",startTest);
+
+</script>
+
+</body>
+</html>

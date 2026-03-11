@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TIC TAC TOE - Player vs Computer</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7e5f,#feb47b,#6a11cb,#2575fc);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+font-family:Arial;
+}
+
+@keyframes bgmove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+width:450px;
+}
+
+h1{
+color:#333;
+font-family:Rockwell;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(3,100px);
+grid-template-rows:repeat(3,100px);
+gap:5px;
+justify-content:center;
+margin-top:20px;
+}
+
+.cell{
+background:#0b3d91;
+color:white;
+font-size:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+border-radius:5px;
+}
+
+#result{
+font-size:22px;
+color:#ff5722;
+margin-top:15px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>TIC TAC TOE</h1>
+
+<p><strong>Choose X or O</strong></p>
+
+<button onclick="choose('X')">X</button>
+<button onclick="choose('O')">O</button>
+
+<div id="result"></div>
+
+<div class="board">
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+</div>
+
+</div>
+
+<script>
+
+let player="";
+let computer="";
+let currentPlayer="";
+let cells=document.querySelectorAll(".cell");
+
+function choose(symbol){
+
+player=symbol;
+computer=symbol==="X"?"O":"X";
+currentPlayer=player;
+
+document.getElementById("result").innerHTML="Your Turn";
+
+}
+
+cells.forEach((cell,index)=>{
+
+cell.addEventListener("click",function(){
+
+if(cell.innerHTML==="" && currentPlayer===player){
+
+cell.innerHTML=player;
+
+if(checkWinner(player)){
+endGame("You Win!");
+return;
+}
+
+if(isDraw()){
+endGame("Draw!");
+return;
+}
+
+currentPlayer=computer;
+
+setTimeout(computerMove,500);
+
+}
+
+});
+
+});
+
+function computerMove(){
+
+let emptyCells=[...cells].filter(cell=>cell.innerHTML==="");
+
+let randomCell=emptyCells[Math.floor(Math.random()*emptyCells.length)];
+
+randomCell.innerHTML=computer;
+
+if(checkWinner(computer)){
+endGame("Computer Wins!");
+return;
+}
+
+if(isDraw()){
+endGame("Draw!");
+return;
+}
+
+currentPlayer=player;
+
+}
+
+function checkWinner(symbol){
+
+let patterns=[
+[0,1,2],[3,4,5],[6,7,8],
+[0,3,6],[1,4,7],[2,5,8],
+[0,4,8],[2,4,6]
+];
+
+return patterns.some(pattern =>
+pattern.every(i=>cells[i].innerHTML===symbol)
+);
+
+}
+
+function isDraw(){
+return [...cells].every(cell=>cell.innerHTML!=="");
+}
+
+function endGame(message){
+
+document.getElementById("result").innerHTML=message;
+
+setTimeout(resetGame,2000);
+
+}
+
+function resetGame(){
+
+cells.forEach(cell=>cell.innerHTML="");
+document.getElementById("result").innerHTML="";
+
+currentPlayer=player;
+
+}
+
+</script>
+
+</body>
+</html>

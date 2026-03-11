@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rock Paper Scissors</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7e5f,#feb47b,#6a11cb,#2575fc);
+background-size:400% 400%;
+animation:bgmove 10s infinite alternate;
+font-family:Arial;
+}
+
+@keyframes bgmove{
+0%{background-position:left;}
+100%{background-position:right;}
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+width:420px;
+}
+
+h1{
+color:#333;
+}
+
+.scoreboard{
+display:flex;
+justify-content:space-around;
+margin:15px 0;
+font-size:18px;
+font-weight:bold;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:8px;
+background:#4CAF50;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#45a049;
+transform:scale(1.05);
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+color:#ff5722;
+}
+
+.playagain{
+background:#ff9800;
+}
+
+.playagain:hover{
+background:#e68900;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Rock Paper Scissors</h1>
+
+<div class="scoreboard">
+<div>Player: <span id="playerScore">0</span></div>
+<div>Computer: <span id="computerScore">0</span></div>
+</div>
+
+<p><strong>First to 5 Wins!</strong></p>
+
+<button onclick="play('Rock')">🪨 Rock</button>
+<button onclick="play('Paper')">📄 Paper</button>
+<button onclick="play('Scissors')">✂️ Scissors</button>
+
+<div id="result"></div>
+
+<br>
+
+<button class="playagain" onclick="resetGame()">🔄 Play Again</button>
+
+</div>
+
+<script>
+
+let playerScore = 0;
+let computerScore = 0;
+let gameOver = false;
+
+function play(userChoice){
+
+if(gameOver) return;
+
+var choices=["Rock","Paper","Scissors"];
+var computerChoice=choices[Math.floor(Math.random()*3)];
+
+var result="";
+
+if(userChoice===computerChoice){
+result="It's a Draw!";
+}
+
+else if(
+(userChoice==="Rock" && computerChoice==="Scissors") ||
+(userChoice==="Paper" && computerChoice==="Rock") ||
+(userChoice==="Scissors" && computerChoice==="Paper")
+){
+playerScore++;
+result="You Win This Round!";
+}
+
+else{
+computerScore++;
+result="Computer Wins This Round!";
+}
+
+document.getElementById("playerScore").innerText=playerScore;
+document.getElementById("computerScore").innerText=computerScore;
+
+if(playerScore===5){
+result="🏆 You Won the Game!";
+gameOver=true;
+}
+
+if(computerScore===5){
+result="💻 Computer Won the Game!";
+gameOver=true;
+}
+
+document.getElementById("result").innerHTML=
+"You chose: "+userChoice+"<br>"+
+"Computer chose: "+computerChoice+"<br><br>"+
+result;
+
+}
+
+function resetGame(){
+
+playerScore=0;
+computerScore=0;
+gameOver=false;
+
+document.getElementById("playerScore").innerText=0;
+document.getElementById("computerScore").innerText=0;
+
+document.getElementById("result").innerHTML="New Game Started! First to 5 wins.";
+
+}
+
+</script>
+
+</body>
+</html>
+
+
